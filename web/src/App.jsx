@@ -5,12 +5,13 @@ import { t, phaseLabel } from "./i18n/index.js";
 import { findScenario, scenarioVideoUrl } from "./catalog";
 import { serverRequest, recordEvent } from "./services/server";
 import AdminPanel from "./components/AdminPanel.jsx";
+import PreferenceTransfer from "./components/PreferenceTransfer.jsx";
+import { BRAND, isPreviewHostname } from "./brand.js";
 const MEDIA_BASE = import.meta.env.VITE_MEDIA_BASE_URL || "";
 const WHITEPAPER_URL = "/ProAnalystLabs_Whitepaper.pdf";
 const INTRO_VIDEO_URL = "/intro.mp4";
 const STORAGE_HISTORY = "proanalyst_history_v11";
 const STORAGE_FAVORITES = "proanalyst_favorites_v11";
-const PUBLIC_SITE_URL = "https://proanalyst-labs-mvp.vercel.app";
 
 const PHASE_DESCRIPTIONS = {
   build_up: t("Create the conditions to escape the first pressure with control."),
@@ -31,6 +32,13 @@ const FORMATION_LINES = {
   "4-4-2": [1, 4, 4, 2],
   "5-4-1": [1, 5, 4, 1],
 };
+
+function ProductBrand({ className }) {
+  return <div className={className}>
+    <img src={BRAND.logoSrc} alt={BRAND.logoAlt} />
+    <div className="brandWordmark"><strong>{BRAND.name}</strong><span>{BRAND.endorsement}</span></div>
+  </div>;
+}
 
 function readStoredJson(key, fallback) {
   try {
@@ -200,8 +208,7 @@ export default function App() {
   const [favorites, setFavorites] = useState(() => readStoredJson(STORAGE_FAVORITES, []));
   const [librarySearch, setLibrarySearch] = useState("");
   const [libraryPhase, setLibraryPhase] = useState("all");
-  const isPreviewHost = /^proanalyst-labs-.+\.vercel\.app$/.test(window.location.hostname) &&
-    window.location.hostname !== "proanalyst-labs-mvp.vercel.app";
+  const isPreviewHost = isPreviewHostname(window.location.hostname);
 
   const refreshCatalog = useCallback(async () => {
     const request = ++catalogRequest.current;
@@ -407,10 +414,7 @@ export default function App() {
     return (
       <main className="loginPage">
         <section className="loginHero">
-          <div className="loginBrand">
-            <img src="/logo-proanalyst.png" alt="ProAnalyst Labs" />
-            <span>PROANALYST LABS</span>
-          </div>
+          <ProductBrand className="loginBrand" />
           <div className="heroCopy">
             <div className="heroKicker">{t("TACTICAL INTELLIGENCE PLATFORM")}</div>
             <h1>{t("Turn a tactical problem into a clear coaching solution.")}</h1>
@@ -427,7 +431,7 @@ export default function App() {
 
         <section className="loginPanel">
           <div className="loginPanelInner">
-            <div className="versionPill">ProAnalyst v1.1</div>
+            <div className="versionPill">{BRAND.name} {BRAND.version}</div>
             <h2>{t("Explore the platform")}</h2>
             <p className="muted">{t("No credentials required for the public demo.")}</p>
             <button className="primaryButton large" type="button" onClick={handleDemoLogin}>
@@ -441,7 +445,7 @@ export default function App() {
 
             {staffOpen && (
               <form className="staffForm" onSubmit={staffLogin}>
-                {isPreviewHost && <p className="staffPreviewNotice">{t("This is a verification address. Use the public site for your usual sign-in.")} <a href={PUBLIC_SITE_URL}>{t("Open the public site")}</a></p>}
+                {isPreviewHost && <p className="staffPreviewNotice">{t("This is a verification address. Use the public site for your usual sign-in.")} <a href={BRAND.publicUrl}>{t("Open the public site")}</a></p>}
                 <label>{t("User")}<input name="username" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required /></label>
                 <div className="staffPasswordField">
                   <label htmlFor="administrator-password">{t("Password")}</label>
@@ -456,6 +460,7 @@ export default function App() {
             )}
 
             <div className="loginFoot">{t("Public deterministic demo · No login required")}</div>
+            <PreferenceTransfer onImported={({ history: importedHistory, favorites: importedFavorites }) => { setHistory(importedHistory); setFavorites(importedFavorites); }} />
           </div>
         </section>
       </main>
@@ -489,10 +494,7 @@ export default function App() {
   return (
     <div className="appFrame">
       <aside className="sidebar">
-        <div className="sidebarBrand">
-          <img src="/logo-proanalyst.png" alt="" />
-          <div><strong>ProAnalyst</strong><span>Labs</span></div>
-        </div>
+        <ProductBrand className="sidebarBrand" />
 
         <nav className="sideNav" aria-label={t("Main navigation")}>
           <button className={view === "analyze" ? "active" : ""} onClick={() => setView("analyze")}>
@@ -521,7 +523,7 @@ export default function App() {
       </aside>
 
       <div className="mobileBar">
-        <div className="sidebarBrand"><img src="/logo-proanalyst.png" alt="" /><strong>ProAnalyst Labs</strong></div>
+        <ProductBrand className="sidebarBrand" />
         <select value={view} onChange={(e) => setView(e.target.value)} aria-label={t("Section")}>
           <option value="analyze">{t("Tactical Analysis")}</option>
           <option value="library">{t("Video Library")}</option>
@@ -761,6 +763,7 @@ export default function App() {
               <div className="catalogCounter"><strong>{favorites.length}</strong><span>{t("saved favorites")}</span></div>
             </header>
 
+            <PreferenceTransfer onImported={({ history: importedHistory, favorites: importedFavorites }) => { setHistory(importedHistory); setFavorites(importedFavorites); }} />
             <section className="historySection">
               <div className="sectionTitleRow"><div><span>★</span><h2>{t("Saved")}</h2></div></div>
               <div className="historyGrid">
@@ -832,7 +835,7 @@ export default function App() {
 
         {view === "admin" && staff && <AdminPanel onContentChanged={refreshCatalog} onOpenAnalysis={openScenario} />}
         <footer className="appFooter">
-          <span>{t("ProAnalyst Labs v1.1 · Tactical Intelligence Platform")}</span>
+          <span className="footerBrand"><strong>{BRAND.name} {BRAND.version}</strong><span>{BRAND.endorsement} · {t("Tactical Intelligence Platform")}</span></span>
           <span>{t("Deterministic video layer today · Motor IA architecture next")}</span>
         </footer>
       </main>

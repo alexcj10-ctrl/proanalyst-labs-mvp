@@ -79,6 +79,38 @@ test('copied username whitespace is ignored while passwords and owner identity r
   assert.equal((await f.call('login', { username: 'another-user', password: ownerPassword })).code, 401);
 });
 
+test('both public aliases accept same-origin administration and reject cross-origin writes with valid sessions', async () => {
+  const hosts = ['proanalyst-labs-mvp.vercel.app', 'proanalyst-tactics.vercel.app'];
+  for (const host of hosts) {
+    const f = authFixture({ env: { VERCEL: '1' } });
+    const origin = `https://${host}`;
+    const otherOrigin = `https://${hosts.find((other) => other !== host)}`;
+    const credentials = { username: 'owner-test', password: ownerPassword };
+    const login = await f.call('login', credentials, { host, origin });
+    assert.equal(login.code, 200, `${host} same-origin login`);
+    assert.match(login.headers['Set-Cookie'], /^__Host-proanalyst_staff=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800$/);
+    assert.doesNotMatch(login.headers['Set-Cookie'], /Domain=/i);
+    const headers = {
+      host, origin, cookie: login.headers['Set-Cookie'].split(';')[0],
+      'x-csrf-token': login.body.csrfToken,
+    };
+    assert.equal((await f.call('session', undefined, headers)).body.role, 'admin');
+    assert.equal((await f.call('admin-content', undefined, { host, origin })).code, 403);
+    assert.equal((await f.call('login', credentials, { host, origin: otherOrigin })).code, 403, `${host} cross-origin login`);
+
+    const initial = (await f.call('admin-content', undefined, headers)).body;
+    const update = { revision: initial.revision, scenario_id: initial.scenarios[0].scenario_id, status: 'published' };
+    for (const [route, body] of administrative.filter(([, body]) => body !== undefined).concat([['logout', {}]])) {
+      assert.equal((await f.call(route, body, { ...headers, origin: otherOrigin })).code, 403,
+        `${otherOrigin} cannot write ${route} on ${host} even with its valid session and CSRF token`);
+    }
+    assert.equal((await f.call('admin-content', undefined, headers)).body.revision, initial.revision);
+    const published = await f.call('admin-scenario-status', update, headers);
+    assert.equal(published.code, 200, `${host} same-origin administrative write`);
+    assert.equal(published.body.revision, initial.revision + 1);
+  }
+});
+
 test('administrative writes and authenticated logout require a matching session CSRF token', async () => {
   let mediaCalls = 0;
   const deniedOperation = async () => { mediaCalls++; throw new Error('Must never be reached'); };
