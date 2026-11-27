@@ -1,0 +1,25 @@
+{
+  "title": "Le tue analisi, anche qui",
+  "description": "Recupera da questo browser la cronologia e i preferiti salvati sul precedente indirizzo. I dati già presenti qui vengono conservati.",
+  "action": "Recupera cronologia e preferiti",
+  "waiting": "Recupero in corso dalla finestra del precedente indirizzo…",
+  "success": "Recupero completato: {history} analisi e {favorites} preferiti aggiunti.",
+  "unchanged": "Nessun nuovo elemento da aggiungere. I dati già presenti sono stati conservati; la cronologia mantiene fino a 24 analisi e i preferiti fino a 1000 elementi.",
+  "empty": "Su questo browser non risultano cronologia o preferiti salvati sul precedente indirizzo.",
+  "sourceTitle": "Recupero delle tue preferenze",
+  "sourceDescription": "Questa finestra trasferisce soltanto cronologia e preferiti a ProAnalyst Tactics. I dati salvati sul precedente indirizzo restano disponibili.",
+  "sourceWaiting": "In attesa della richiesta dal nuovo indirizzo…",
+  "sourceSent": "Dati inviati. In attesa della conferma del salvataggio…",
+  "sourceDone": "Preferenze recuperate. Puoi chiudere questa finestra.",
+  "close": "Chiudi finestra",
+  "errors": {
+    "invalid_data": "I dati salvati non hanno un formato valido per il recupero. Nessun salvataggio è stato confermato.",
+    "storage": "Il browser non consente di leggere o salvare le preferenze. Il recupero non è stato completato.",
+    "storage_partial": "Il browser ha interrotto il salvataggio e non è stato possibile ripristinare tutti i dati sul nuovo indirizzo. I dati sul precedente indirizzo sono ancora disponibili; riprova il recupero.",
+    "timeout": "Il recupero non è stato confermato entro il tempo previsto. Riprova e mantieni aperta la finestra del precedente indirizzo.",
+    "closed": "La finestra è stata chiusa prima della conferma. Puoi riprovare il recupero.",
+    "popup_blocked": "Il browser ha bloccato la finestra di recupero. Consenti le finestre popup per questo sito e riprova.",
+    "wrong_origin": "Il recupero è disponibile soltanto sul nuovo indirizzo ufficiale di ProAnalyst Tactics.",
+    "no_opener": "Avvia il recupero da ProAnalyst Tactics usando il pulsante «Recupera cronologia e preferiti» nello stesso browser."
+  }
+}

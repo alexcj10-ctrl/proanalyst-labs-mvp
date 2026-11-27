@@ -1,0 +1,15 @@
+.preferenceTransfer { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin: 24px 0; padding: 22px; border: 1px solid var(--border, #ffffff17); border-radius: 18px; background: var(--panel, #0d0f16); }
+.preferenceTransfer > div { flex: 1 1 280px; }
+.preferenceTransfer h3 { margin: 0 0 8px; color: var(--text, #f6f7fb); font-size: 16px; }
+.preferenceTransfer p, .preferenceTransferSource p { margin: 0; color: var(--muted, #9198aa); line-height: 1.65; font-size: 13px; }
+.preferenceTransferButton { max-width: 100%; padding: 12px 16px; border: 1px solid var(--border-strong, #ffffff29); border-radius: 10px; background: var(--purple-soft, #8b5cf621); color: var(--text, #f6f7fb); font: inherit; font-size: 13px; font-weight: 650; line-height: 1.4; cursor: pointer; }
+.preferenceTransferButton:disabled { opacity: .55; cursor: wait; }
+.preferenceTransferButton:focus-visible { outline: 2px solid var(--purple, #8b5cf6); outline-offset: 3px; }
+.preferenceTransfer .preferenceTransferStatus { flex-basis: 100%; }
+.preferenceTransferStatus.error { color: #ffb2bf; }
+.preferenceTransferStatus.done { color: var(--green, #45d7a2); }
+.preferenceTransferSource { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bg, #07080c); color: var(--text, #f6f7fb); font-family: Inter, system-ui, sans-serif; }
+.preferenceTransferSourceCard { display: grid; gap: 24px; width: 100%; max-width: 470px; padding: 32px; background: var(--panel, #0d0f16); border: 1px solid var(--border, #ffffff17); border-radius: 22px; }
+.preferenceTransferSource h1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.2; margin: 0; letter-spacing: -.035em; }
+.preferenceTransferMark { width: 48px; height: 64px; object-fit: contain; }
+@media (max-width: 560px) { .preferenceTransfer { padding: 18px; } .preferenceTransferButton { width: 100%; } .preferenceTransferSource { padding: 16px; } .preferenceTransferSourceCard { padding: 24px; } }

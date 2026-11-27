@@ -1,6 +1,18 @@
-# ProAnalyst Labs — Tactical Intelligence Platform
+# ProAnalyst Tactics · by ProAnalyst Labs
 
-This repository contains the **ProAnalyst Labs v1.1** deterministic MVP.
+> **React/Vite migration branch:** the frontend now runs independently of FastAPI.
+> Start with `cd web`, `npm ci`, `npm run dev`. See
+> [migration architecture, verification and Vercel setup](docs/MIGRATION_REACT_VERCEL.md).
+> All 24 tactical videos are hosted on public Vercel Blob. Staff authentication,
+> feedback, scenario requests and private insights run in Vercel Functions.
+> Tactics runs on the existing Vercel project, with a separate preview for each migration-branch update.
+> The product address is https://proanalyst-tactics.vercel.app; the previous address remains available.
+> See [product identity and domain transition](docs/REBRANDING_TACTICS.md).
+> The original backend instructions below are retained for the legacy deployment.
+
+This repository contains **ProAnalyst Tactics v1.1**, the deterministic tactical-analysis application by **ProAnalyst Labs**.
+ProAnalyst Labs is the parent brand; its institutional website is a separate future project.
+ProAnalyst Studio, RIVALENS and Esordienti Analyst are other products in the ecosystem, outside this repository's scope.
 
 The product has evolved from a simple tactical video selector into a decision workspace: coaches select a game phase and matchup, then receive a validated 3D scenario together with tactical objective, principles, key actions, risks and coaching points.
 
