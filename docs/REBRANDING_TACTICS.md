@@ -55,3 +55,28 @@ presentati come successi. L’introduzione conserva il proprio comportamento per
 - Login amministratore separato sui due alias, cookie protetti e rifiuto HTTP 403 delle richieste incrociate.
 - Recupero delle sole preferenze tramite due origini distinte, controllo della finestra e del nonce, fusione e gestione errori.
 - API, Genera, libreria, video, introduzione e whitepaper raggiungibili da entrambi gli indirizzi.
+
+## Rilascio verificato — 27 novembre 2026
+
+- Build applicativa: commit `45d5728edcd96f3865d552c35e1493a747a29b35` sulla branch `migration/react-vite-vercel`.
+- Preview verificata: `https://proanalyst-labs-g5xj28lld-alejandros-projects-a7058275.vercel.app`.
+- Deployment di produzione: `dpl_Ef3fKN3GbvQUcPAw7PzB83514rCv`, progetto esistente `proanalyst-labs-mvp`, stato READY.
+- Preparato con `--prod --skip-domain`, verificato con credenziali di produzione e solo successivamente assegnato
+  al nuovo indirizzo. Dopo il controllo del nuovo indirizzo, anche quello precedente è stato aggiornato alla stessa build.
+  Vercel considerava già corrente il deployment dopo l’assegnazione del primo alias; il secondo alias è stato quindi
+  assegnato esplicitamente dopo averne ricontrollato il progetto. Nessuna risorsa è stata eliminata.
+- Build, ESLint, 55 test Node e 10 test Playwright superati. La CI GitHub ha verificato anche il confronto esatto
+  catalogo Python/JSON e i test backend; il Python locale non era disponibile e non è stata necessaria alcuna installazione.
+- Tutti i 24 MP4 originali: riproduzione e seek verificati sulla preview. La produzione conserva 26 scenari pubblicati
+  al momento della verifica, inclusi i 24 originali, con gli stessi URL video. Nessuno scenario è stato scritto dai test.
+- Login proprietario, cookie host-only protetti, API private, logout e HTTP 403 per tutte le 10 API amministrative
+  verificati su entrambi gli indirizzi. Anche le richieste incrociate con una sessione valida sono respinte.
+- Recupero delle preferenze verificato tra i due veri domini con un contesto browser isolato: importazione riuscita,
+  origine invariata e nessun ruolo trasferito. Le preferenze reali dell’utente non sono state toccate.
+- Nessun errore JavaScript nei controlli browser e nessun evento runtime `error`/`fatal` restituito da Vercel nella
+  finestra di 30 minuti verificata dopo il rilascio. L’endpoint per elencare i drain ha restituito 404: non è stato
+  modificato il monitoraggio né attivato alcun servizio aggiuntivo.
+
+Evidenze: `web/tactics-preview-verification.json`, `web/tactics-video-verification.json`,
+`web/tactics-production-verification.json` e `web/tactics-legacy-verification.json`.
+Lo script `web/scripts/verify-tactics.js` rende ripetibili i controlli senza modificare il catalogo.
