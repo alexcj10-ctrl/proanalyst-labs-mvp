@@ -25,13 +25,12 @@ Video, introduzione e PDF restano invariati, incluse le menzioni del brand madre
 ## Indirizzi e risorse
 
 - Nuovo indirizzo di prodotto: `https://proanalyst-tactics.vercel.app`.
-- Indirizzo precedente conservato: `https://proanalyst-labs-mvp.vercel.app`.
+- L’indirizzo precedente `https://proanalyst-labs-mvp.vercel.app/` apre il sito madre. Il percorso `/#trasferisci-preferenze` conserva il recupero dei dati locali.
 - Progetto Vercel esistente: `prj_Mlq2vXazedm3goNlECwBKJhHS9x3` (`proanalyst-labs-mvp`).
-- Nessun nuovo progetto, store, piano o acquisto. Nessun redirect obbligatorio tra i due indirizzi.
+- I due indirizzi restano assegnati al progetto esistente. L’inoltro della home storica è gestito dal browser.
 
 Il nome tecnico del repository/progetto resta invariato per conservare collegamenti Git, OIDC, store e integrazioni.
-Entrambi gli indirizzi servono Tactics; nessuno viene assegnato automaticamente al futuro sito istituzionale Labs.
-Prima della promozione, verificare la preview e il deployment preparato con l’ambiente di produzione.
+Il link storico apre `https://proanalyst-labs.vercel.app/` solo dalla home dell’origine storica. Il browser controlla il frammento prima del cambio di pagina. Il dominio di Tactics continua a servire l’applicazione e il trasferimento usa la sua origine esistente.
 
 ## Autenticazione e dati personali
 
@@ -40,8 +39,7 @@ incrociate tra i due alias non sono autorizzate. Il cookie amministratore resta 
 e `SameSite=Strict`: sul nuovo indirizzo è necessario un nuovo login. Non vengono trasferiti password,
 cookie, token CSRF o privilegi. Credenziali e archivi privati restano quelli del progetto esistente.
 
-Le chiavi `proanalyst_history_v11` e `proanalyst_favorites_v11` sono invariate. Il vecchio indirizzo resta
-utilizzabile con la sua cronologia e i suoi preferiti. Sul nuovo indirizzo, **Recupera cronologia e preferiti**
+Le chiavi `proanalyst_history_v11` e `proanalyst_favorites_v11` sono invariate. Il recupero legge la cronologia e i preferiti conservati nel vecchio indirizzo. Sul nuovo indirizzo, **Recupera cronologia e preferiti**
 apre una finestra del vecchio indirizzo e importa soltanto questi dati, dopo una richiesta esplicita dell’utente.
 La comunicazione controlla entrambe le origini esatte, la finestra mittente e un identificatore casuale della richiesta.
 I dati non viaggiano negli URL né vengono inviati a server esterni. Il recupero unisce le informazioni senza

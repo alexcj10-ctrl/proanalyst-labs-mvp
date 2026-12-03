@@ -4,7 +4,7 @@ import { webcrypto } from 'node:crypto';
 import {
   HISTORY_KEY, FAVORITES_KEY, MAX_TRANSFER_BYTES, TRANSFER_SOURCE_ORIGIN, TRANSFER_TARGET_ORIGIN,
   TRANSFER_HASH, normalizePreferences, mergePreferences, readPreferences, writeMergedPreferences,
-  isTransferSourceLocation, createTransferNonce, transferMessage, isTransferMessage,
+  isTransferSourceLocation, legacyHomepageDestination, createTransferNonce, transferMessage, isTransferMessage,
   startPreferenceTransfer, servePreferenceTransfer,
 } from '../src/preferences-transfer.js';
 
@@ -62,6 +62,15 @@ test('only the exact legacy origin and transfer hash select the isolated source 
     assert.equal(isTransferSourceLocation({ origin, hash: TRANSFER_HASH }), false);
   }
   assert.equal(isTransferSourceLocation({ origin: TRANSFER_SOURCE_ORIGIN, hash: '#trasferisci-preferenze?target=https://evil.invalid' }), false);
+});
+
+test('only the legacy homepage without the recognized transfer hash opens Labs', () => {
+  const homepage = { origin: TRANSFER_SOURCE_ORIGIN, pathname: '/', hash: '' };
+  assert.equal(legacyHomepageDestination(homepage), 'https://proanalyst-labs.vercel.app/');
+  assert.equal(legacyHomepageDestination({ ...homepage, hash: TRANSFER_HASH }), null);
+  assert.equal(legacyHomepageDestination({ ...homepage, origin: TRANSFER_TARGET_ORIGIN }), null);
+  assert.equal(legacyHomepageDestination({ ...homepage, pathname: '/api/catalog' }), null);
+  assert.equal(legacyHomepageDestination({ ...homepage, origin: 'https://preview.vercel.app' }), null);
 });
 
 test('history allowlist strips unknown metadata and accepts existing original scenario IDs', () => {

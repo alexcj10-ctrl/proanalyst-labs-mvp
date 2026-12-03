@@ -140,6 +140,13 @@ export function isTransferSourceLocation(location) {
   return location?.origin === TRANSFER_SOURCE_ORIGIN && location.hash === TRANSFER_HASH;
 }
 
+export function legacyHomepageDestination(location) {
+  if (location?.origin === TRANSFER_SOURCE_ORIGIN && location.pathname === '/' && !isTransferSourceLocation(location)) {
+    return 'https://proanalyst-labs.vercel.app/';
+  }
+  return null;
+}
+
 export function createTransferNonce(crypto = globalThis.crypto) {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
