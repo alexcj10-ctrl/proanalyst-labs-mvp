@@ -354,3 +354,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Accento ripreso dalla scheda prodotto di ProAnalyst Labs. */
+:root { --labs-product-accent: #60a5fa; }
+body { background: radial-gradient(900px 460px at 86% -10%, rgb(96 165 250 / 12%), transparent 65%), var(--bg); }
+.loginPage { background: radial-gradient(900px 600px at 18% 20%, rgb(96 165 250 / 19%), transparent 70%), linear-gradient(135deg, #07080c 0%, #0a0c13 55%, #080910 100%); }
+.loginPanel { border-color: rgb(96 165 250 / 29%); }
+.heroKicker { color: var(--labs-product-accent); }
+.mainWorkspace { background-image: radial-gradient(ellipse at 86% 0%, rgb(96 165 250 / 7%), transparent 60%); }
