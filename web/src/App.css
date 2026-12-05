@@ -355,12 +355,232 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Blu Labs sulle superfici e sulle azioni principali, senza cambiare la lavagna. */
-:root { --labs-product-accent: #60a5fa; }
-body { background: radial-gradient(950px 530px at 85% -9%, rgb(96 165 250 / 20%), transparent 71%), #080e19; }
-.loginPage { background: radial-gradient(1050px 720px at 19% 23%, rgb(96 165 250 / 26%), transparent 72%), linear-gradient(135deg, #091323 0%, #0c1423 60%, #090e18 100%); }
-.loginPanel { border-color: rgb(96 165 250 / 43%); background-color: rgb(10 19 34 / 72%); }
-.heroKicker, .sectionEyebrow { color: var(--labs-product-accent); }
-.primaryButton { background: linear-gradient(135deg, #1d49b7, #235ac1); color: #fff; box-shadow: 0 14px 35px rgb(37 99 235 / 28%); }
-.mainWorkspace { background-image: radial-gradient(ellipse at 86% 0%, rgb(96 165 250 / 13%), transparent 65%); }
-.primaryButton:hover { box-shadow: 0 17px 44px rgb(37 99 235 / 37%); }
+/* ProAnalyst Labs · analysis interface (Tactics, blue). */
+:root {
+  --bg: #0b1018;
+  --panel: #121a27;
+  --panel-2: #172335;
+  --panel-3: #1c2a3e;
+  --border: #283549;
+  --border-strong: #3a4b63;
+  --text: #f3f6fb;
+  --muted: #a7b3c5;
+  --muted-2: #8d9cb2;
+  --labs-product-accent: #60a5fa;
+  --tactics-accent-wash: rgb(96 165 250 / 12%);
+  --tactics-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --shadow: 0 18px 48px rgb(3 7 14 / 30%);
+}
+
+html { background: var(--bg); }
+body { background: var(--bg); }
+::selection { color: #fff; background: #24508b; }
+:is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.loginPage {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, .62fr);
+  min-height: 100svh;
+  max-width: 1540px;
+  margin-inline: auto;
+  align-items: stretch;
+  background: none;
+}
+.loginHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding: clamp(32px, 5vw, 82px);
+  background: radial-gradient(ellipse at 87% 63%, #172f4e 0%, transparent 57%), #0b1018;
+}
+.loginBrand {
+  align-self: flex-start;
+  position: relative;
+  z-index: 1;
+  padding: 0 0 20px;
+  border-bottom: 1px solid #354760;
+  letter-spacing: 0;
+}
+.heroCopy { position: relative; z-index: 1; padding-block: clamp(42px, 12vh, 132px); }
+.heroKicker, .sectionEyebrow,
+.sectionTitleRow > div > span, .videoHeader > span:first-child {
+  font: 700 11px/1.35 var(--tactics-mono);
+  letter-spacing: .12em;
+  color: #93c5fd;
+  text-transform: uppercase;
+}
+.heroKicker { display: flex; align-items: center; gap: 12px; }
+.heroKicker::before { content: ""; flex: 0 0 26px; height: 1px; background: var(--labs-product-accent); }
+.heroCopy h1 {
+  font-size: clamp(2.65rem, 5.2vw, 5.65rem);
+  line-height: 1.01;
+  letter-spacing: -.06em;
+  max-width: 15ch;
+  margin: 20px 0;
+  text-wrap: balance;
+}
+.heroCopy > p { font-size: clamp(1rem, 1.45vw, 1.15rem); max-width: 58ch; color: #b6c4d6; }
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 570px;
+  margin-top: clamp(26px, 5vw, 54px);
+}
+.heroStats > div { border-top: 1px solid #41638a; padding-top: 13px; }
+.heroStats strong { font-size: clamp(1.35rem, 2.8vw, 2rem); font-variant-numeric: tabular-nums; }
+.heroStats span { font-size: 12px; line-height: 1.4; }
+.heroTacticsField {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: -17%;
+  bottom: -5%;
+  width: min(105%, 780px);
+  height: auto;
+  color: var(--labs-product-accent);
+  opacity: .43;
+  mask-image: linear-gradient(110deg, transparent 2%, #000 65%);
+}
+.loginPanel {
+  padding: clamp(22px, 4vw, 65px);
+  background: linear-gradient(155deg, #121b2a, #0d1420 62%);
+  border-color: var(--border);
+  backdrop-filter: none;
+}
+.loginPanelInner {
+  width: min(100%, 432px);
+  padding: clamp(22px, 3.2vw, 40px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: #121a27;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.loginPanelInner::before {
+  content: ""; position: absolute; width: 45px; height: 2px;
+  top: -1px; left: 24px; border-radius: 99px; background: var(--labs-product-accent);
+}
+.loginPanel h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.12; }
+.loginPanelInner > .muted { line-height: 1.6; }
+.loginPanel .textButton { min-height: 44px; margin-block: 9px 0; color: #bfdbfe; }
+.loginFoot { margin-top: 17px; }
+.versionPill, .availabilityPill, .roadmapBadge {
+  border-radius: 6px; border-color: #375379; color: #bfdbfe;
+  background: #172840; font-family: var(--tactics-mono); letter-spacing: .05em;
+}
+.primaryButton, .secondaryButton { min-height: 44px; border-radius: 10px; }
+.primaryButton, .primaryButton:hover:not(:disabled) {
+  background: #60a5fa; color: #071523; box-shadow: none;
+}
+.primaryButton:hover:not(:disabled) { background: #93c5fd; }
+.primaryButton.large { justify-content: space-between; }
+.secondaryButton { color: #e2ebf7; border-color: var(--border-strong); background: #152034; }
+.secondaryButton:hover { border-color: #60a5fa; background: #1b3050; }
+.staffForm, .developmentCard { background: #101927; border-color: var(--border); }
+:is(.staffForm, .libraryToolbar, .requestBox, .feedbackPanel) :is(input, select, textarea) {
+  min-height: 44px; border-color: var(--border-strong); background: #0d1624; color: var(--text);
+}
+
+.appFrame { grid-template-columns: 228px minmax(0, 1fr); min-height: 100svh; }
+.sidebar { padding: 24px 14px 18px; background: #0e1623; height: 100svh; overflow-y: auto; }
+.sidebarBrand { border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.sideNav { gap: 6px; }
+.sideNav button { border: 1px solid transparent; border-radius: 9px; color: var(--muted); }
+.sideNav button:hover { background: #162133; }
+.sideNav button.active {
+  border-color: #315178; background: linear-gradient(90deg, #1a3557, #142237);
+  box-shadow: inset 2px 0 var(--labs-product-accent);
+}
+.navIcon { color: #93c5fd; font-size: 16px; }
+.sidebarLink, .sidebarLogout { min-height: 42px; }
+.mainWorkspace { padding: clamp(22px, 4vw, 58px) clamp(16px, 3vw, 49px) 25px; background: none; }
+.workspaceHeader {
+  isolation: isolate; overflow: hidden; position: relative;
+  align-items: center;
+  padding: clamp(22px, 4vw, 44px);
+  margin-bottom: 26px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, #121a27 40%, rgb(18 26 39 / 38%)),
+    repeating-linear-gradient(90deg, transparent 0 29px, rgb(147 197 253 / 11%) 29px 30px),
+    repeating-linear-gradient(0deg, transparent 0 29px, rgb(147 197 253 / 11%) 29px 30px),
+    linear-gradient(135deg, #121a27, #192e4a);
+}
+.workspaceHeader h1 { font-size: clamp(1.85rem, 4vw, 3.3rem); line-height: 1.08; letter-spacing: -.048em; text-wrap: balance; }
+.workspaceHeader p { font-size: 14px; }
+.catalogCounter {
+  min-width: 0; width: min(100%, 190px); flex: 0 0 auto;
+  border: 1px solid #355477; border-radius: 10px;
+  background: #101d2e; padding: 13px 15px;
+}
+.catalogCounter strong { font-variant-numeric: tabular-nums; color: #bfdbfe; line-height: 1.12; }
+.catalogCounter span { margin-top: 4px; line-height: 1.4; }
+.workspaceSection, .historySection {
+  padding: clamp(14px, 2.5vw, 27px);
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #111a28;
+}
+.sectionTitleRow { margin-bottom: 15px; }
+.sectionTitleRow > div > span {
+  display: inline-grid; place-items: center; min-width: 27px; min-height: 26px; padding-inline: 5px;
+  border: 1px solid #365175; border-radius: 6px; background: #172940;
+}
+.sectionTitleRow h2 { font-size: 17px; }
+.phaseCard, .selectorPanel, .solutionChoice, .comparisonCard, .historyCard, .libraryCard, .emptyState {
+  border-color: var(--border); border-radius: 12px; background: #141f2f;
+}
+.phaseCard { min-height: 114px; padding: 12px; }
+.phaseCard p { margin-top: 9px; font-size: 12px; }
+.phaseTop { min-height: 2.25em; }
+.phaseTop small { color: #a7b3c5; }
+.phaseCard.locked { opacity: .7; background: #111927; }
+.phaseCard:hover:not(:disabled), .phaseCard.active, .solutionChoice:hover, .solutionChoice.selected,
+.libraryCard:hover, .historyCard:hover { border-color: #60a5fa; }
+.phaseCard.active, .solutionChoice.selected { background: #1a3050; box-shadow: inset 0 0 0 1px rgb(147 197 253 / 13%); }
+.formationCard { min-width: 0; border-radius: 9px; background: #111b29; }
+.formationCard > span { white-space: nowrap; }
+.solutionChoice p, .comparisonCard p { font-size: 13px; }
+.resultCard, .comparisonPanel, .feedbackPanel, .methodologyHero { border-radius: 12px; border-color: var(--border); box-shadow: none; }
+.methodologyHero, .libraryVisual { background: radial-gradient(ellipse at 82% 0%, #1c3556, transparent 75%), #101927; }
+.historyRow:hover { background: var(--tactics-accent-wash); }
+.mobileBar { background: #0e1623; }
+.mobileBar select { min-height: 44px; background: #152237; color: var(--text); border-color: var(--border-strong); }
+.mobileBar .mobileLogout { min-height: 44px; color: #bfdbfe; }
+.mobileBar .sidebarBrand { border: 0; margin: 0; }
+
+@media (min-width: 1251px) and (max-width: 1520px) {
+  .phaseGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .formationGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 950px) {
+  .loginPage { grid-template-columns: 1fr; }
+  .loginHero { min-height: auto; padding: clamp(22px, 6vw, 52px); }
+  .heroCopy { margin-top: 0; padding-block: 46px 8px; }
+  .loginPanel { padding: 26px clamp(16px, 5vw, 42px) 37px; }
+  .heroTacticsField { right: -11%; bottom: -16%; width: min(85%, 640px); }
+  .appFrame { display: block; }
+}
+@media (max-width: 680px) {
+  .heroCopy h1 { font-size: clamp(2.2rem, 9.3vw, 3.6rem); }
+  .heroStats { gap: 10px; }
+  .heroStats span { font-size: 11px; }
+  .heroTacticsField { right: -19%; bottom: 1%; }
+  .workspaceHeader { margin-bottom: 17px; gap: 14px; }
+  .catalogCounter { width: auto; display: flex; flex-direction: row; align-items: baseline; gap: 8px; }
+  .catalogCounter strong { font-size: 21px; }
+  .catalogCounter span { margin: 0; }
+  .phaseGrid, .formationGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sectionTitleRow { gap: 8px; }
+  .staffPasswordControl { flex-wrap: wrap; }
+  .staffPasswordControl input { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton:hover, .phaseCard:hover, .libraryCard:hover { transform: none; }
+}

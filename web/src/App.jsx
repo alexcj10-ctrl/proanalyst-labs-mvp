@@ -414,6 +414,17 @@ export default function App() {
     return (
       <main className="loginPage">
         <section className="loginHero">
+          <svg className="heroTacticsField" viewBox="0 0 740 448" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" fill="none" strokeWidth="1">
+              <path opacity=".2" d="M37 0v448M74 0v448M111 0v448M148 0v448M185 0v448M222 0v448M259 0v448M296 0v448M333 0v448M370 0v448M407 0v448M444 0v448M481 0v448M518 0v448M555 0v448M592 0v448M629 0v448M666 0v448M703 0v448M0 37h740M0 74h740M0 111h740M0 148h740M0 185h740M0 222h740M0 259h740M0 296h740M0 333h740M0 370h740M0 407h740" />
+              <rect x="57" y="46" width="626" height="354" rx="8" opacity=".58" />
+              <path d="M370 46v354M57 123h111v200H57m626-200H572v200h111M57 176h50v94H57m626-94H633v94h50" opacity=".58" />
+              <circle cx="370" cy="223" r="52" opacity=".58" />
+              <path d="M146 220 262 152 382 194 510 111m-16-2 17 1-3 16M382 194l119 104 99-55" strokeDasharray="5 7" opacity=".9" />
+              <circle cx="262" cy="152" r="16" opacity=".34" /><circle cx="382" cy="194" r="19" opacity=".34" /><circle cx="501" cy="298" r="14" opacity=".34" />
+            </g>
+            <g fill="currentColor"><circle cx="146" cy="220" r="5" /><circle cx="262" cy="152" r="5" /><circle cx="382" cy="194" r="6" /><circle cx="501" cy="298" r="5" /><circle cx="600" cy="243" r="5" /></g>
+          </svg>
           <ProductBrand className="loginBrand" />
           <div className="heroCopy">
             <div className="heroKicker">{t("TACTICAL INTELLIGENCE PLATFORM")}</div>
