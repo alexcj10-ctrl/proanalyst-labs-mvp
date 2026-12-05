@@ -363,3 +363,4 @@ body { background: radial-gradient(950px 530px at 85% -9%, rgb(96 165 250 / 20%)
 .heroKicker, .sectionEyebrow { color: var(--labs-product-accent); }
 .primaryButton { background: linear-gradient(135deg, #1d49b7, #235ac1); color: #fff; box-shadow: 0 14px 35px rgb(37 99 235 / 28%); }
 .mainWorkspace { background-image: radial-gradient(ellipse at 86% 0%, rgb(96 165 250 / 13%), transparent 65%); }
+.primaryButton:hover { box-shadow: 0 17px 44px rgb(37 99 235 / 37%); }
