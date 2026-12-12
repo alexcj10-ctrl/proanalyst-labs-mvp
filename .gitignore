@@ -3,9 +3,12 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Env
-.env
-web/.env
+# Configurazione locale e credenziali
+.env*
+!.env.example
+.vercel/
+*.pem
+*.key
 
 # Venv
 .venv/

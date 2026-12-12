@@ -1,0 +1,19 @@
+{
+  "origin": "https://proanalyst-tactics.vercel.app",
+  "checkedAt": "2026-11-27T05:43:32.370Z",
+  "checks": [
+    "Tactics identity and metadata",
+    "24 original scenarios and exact video URLs retained",
+    "public demo, Generate, video playback and seek, library, history and favorites",
+    "original logo, introduction and whitepaper",
+    "mobile layout",
+    "owner login, host-only Secure/HttpOnly/SameSite cookie",
+    "10 admin APIs deny anonymous users",
+    "cross-origin write denied",
+    "private admin panel, insights and logout",
+    "real cross-origin popup preference transfer; source unchanged, no role transfer",
+    "no browser runtime errors"
+  ],
+  "publishedScenarios": 26,
+  "status": "passed"
+}
