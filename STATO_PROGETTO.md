@@ -1,6 +1,12 @@
 # Stato di ProAnalyst Tactics
 
-Aggiornato il 27 novembre 2026.
+Aggiornato il 12 dicembre 2026.
+
+## Navigazione di Tactics · 12 dicembre 2026
+
+Il menu pubblico comprende Analisi tattica, Libreria video e Le mie analisi. Il proprietario vede anche il Pannello amministratore. La sezione Metodologia del club è stata rimossa sia su desktop sia su mobile. Il documento tecnico rimane disponibile.
+
+Il solo dominio `proanalyst-tactics.vercel.app` usa il deployment `dpl_FJMJy9FhpdQcEjxp5huXYFEGyhmF`, verificato in anteprima e sul sito pubblico. Rispetto alla versione online basata su `141b8a3`, cambiano soltanto `App.jsx`, `App.css` e `ui.it.json`. L’indirizzo storico è rimasto invariato. Verificati build, lint, test Node e Chrome, le tre destinazioni su desktop e mobile e il catalogo alla revisione 45 con 0 scenari pubblicati. I test delle analisi usano i backup MP4 locali.
 
 ## Prodotto e infrastruttura
 

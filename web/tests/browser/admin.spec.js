@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createHandler, passwordHash } from '../../server/app.js';
 import { memoryStore } from '../helpers/memory-store.js';
+import { serveLocalVideos } from '../helpers/local-videos.js';
 import { getPublishedCatalog } from '../../server/content.js';
 
 const password = 'browser-test-only-password';
@@ -8,6 +9,7 @@ const hash = await passwordHash(password);
 
 // Browser UI calls the real handler and validators against an isolated test store.
 async function backend(page, store = memoryStore().store) {
+  await serveLocalVideos(page);
   const handler = createHandler({ getStore: () => store, env: { STAFF_USER: 'owner', STAFF_PASSWORD_HASH: hash } });
   await page.route('**/api/**', async (route) => {
     const request = route.request();
@@ -32,6 +34,10 @@ async function login(page) {
 test('video classification persists and public selections generate the published scenario', async ({ page, browser }) => {
   const store = await backend(page);
   await login(page);
+  const navigation = page.getByRole('navigation', { name: 'Navigazione principale' });
+  await expect(navigation.getByRole('button')).toHaveText([
+    /Analisi tattica$/, /Libreria video$/, /Le mie analisi$/, /Pannello amministratore$/,
+  ]);
   await expect(page.locator('.adminVideoCard')).toHaveCount(24);
   const videoCard = page.locator('.adminVideoCard').first();
   const filename = await videoCard.locator('h3').innerText();
@@ -182,6 +188,10 @@ test('mobile owner login supports pasted usernames and optional password visibil
   await page.getByRole('button', { name: 'Accedi', exact: true }).click();
   expect((await request).postDataJSON()).toEqual({ username: 'owner', password });
   await page.getByRole('button', { name: 'Salta introduzione' }).click();
-  await page.getByRole('combobox', { name: 'Sezione', exact: true }).selectOption('admin');
+  const section = page.getByRole('combobox', { name: 'Sezione', exact: true });
+  await expect(section.locator('option')).toHaveText([
+    'Analisi tattica', 'Libreria video', 'Le mie analisi', 'Pannello amministratore',
+  ]);
+  await section.selectOption('admin');
   await expect(page.getByRole('heading', { name: 'Pannello amministratore', exact: true })).toBeVisible();
 });

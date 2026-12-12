@@ -109,7 +109,9 @@ manifest maps each scenario to its verified public Blob URL. An optional
 show **Not catalogued yet**; playback failures preserve the tactical details.
 
 Intro video, logo and whitepaper already in `web/public` remain unchanged.
-Club Methodology, layout, styles and responsive breakpoints are retained.
+La navigazione di Tactics comprende Analisi tattica, Libreria video e Le mie
+analisi su desktop e mobile. Solo il proprietario vede anche il Pannello
+amministratore.
 
 ## Reproduce validation
 

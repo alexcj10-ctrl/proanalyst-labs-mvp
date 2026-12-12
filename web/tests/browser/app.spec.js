@@ -3,9 +3,11 @@ import sourceCatalog from '../../src/data/catalog.json' with { type: 'json' };
 import { catalog } from '../../src/catalog.js';
 import { getPublishedCatalog, getAdminContent } from '../../server/content.js';
 import { memoryStore } from '../helpers/memory-store.js';
+import { serveLocalVideos } from '../helpers/local-videos.js';
 
 test.beforeEach(async ({ page }) => {
   const { store } = memoryStore();
+  await serveLocalVideos(page);
   await page.route('**/api/catalog', (route) => getPublishedCatalog(store).then((json) => route.fulfill({ json })));
   await page.route('**/api/session', (route) => route.fulfill({ json: { role: 'user', admin: false } }));
   await page.route('**/api/admin-content', (route) => getAdminContent(store).then((json) => route.fulfill({ json })));
@@ -64,8 +66,9 @@ test('deterministic workflow without generation API or polling, preserving perso
   await expect(page.locator('.historyRow')).toHaveCount(3);
   await page.locator('.historyGrid .historyCard').click();
   await expect(page.locator('.tacticalDetail h2')).toHaveText("Uscita dal pressing con portiere e terzo uomo");
-  await page.getByRole('button', { name: "Metodologia del club" }).click();
-  await expect(page.locator('.methodologyMap > div')).toHaveCount(6);
+  const navigation = page.getByRole('navigation', { name: 'Navigazione principale' });
+  await expect(navigation.getByRole('button')).toHaveText([/Analisi tattica$/, /Libreria video$/, /Le mie analisi$/]);
+  await expect(page.getByRole('link', { name: 'Documento tecnico' })).toHaveAttribute('href', '/ProAnalystLabs_Whitepaper.pdf');
   for (const path of ['/intro.mp4', '/logo-proanalyst.png', '/ProAnalystLabs_Whitepaper.pdf']) {
     expect((await page.request.get(path)).ok()).toBeTruthy();
   }
@@ -80,11 +83,17 @@ test('mobile navigation, finishing pattern and staff form', async ({ page }) => 
   await expect(page.getByRole('button', { name: "Accedi", exact: true })).toBeVisible();
   await expect(page.locator('input[type=password]')).toHaveCount(1);
   await enterDemo(page);
-  await page.getByRole('combobox', { name: "Sezione" }).selectOption('library');
+  const section = page.getByRole('combobox', { name: 'Sezione', exact: true });
+  await expect(section.locator('option')).toHaveText(['Analisi tattica', 'Libreria video', 'Le mie analisi']);
+  await section.selectOption('library');
   await page.locator('.libraryToolbar select').selectOption('finishing');
   await page.locator('.libraryCard').first().getByRole('button', { name: "Apri analisi" }).click();
   await expect(page.locator('.resultCard .solutionBadge')).toHaveText("Schema di finalizzazione");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+  await section.selectOption('history');
+  await expect(page.getByRole('heading', { name: 'Le mie analisi', exact: true })).toBeVisible();
+  await section.selectOption('analyze');
+  await expect(page.getByRole('heading', { name: 'Analisi tattica', exact: true })).toBeVisible();
 });
 
 test('all 24 Italian analyses and existing English history keep their identifiers and videos', async ({ page }) => {

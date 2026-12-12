@@ -506,9 +506,6 @@ export default function App() {
           <button className={view === "history" ? "active" : ""} onClick={() => setView("history")}>
             <span className="navIcon">↺</span><span>{t("My Analyses")}</span>
           </button>
-          <button className={view === "methodology" ? "active" : ""} onClick={() => setView("methodology")}>
-            <span className="navIcon">◇</span><span>{t("Club Methodology")}</span>
-          </button>
           {staff && <button className={view === "admin" ? "active" : ""} onClick={() => setView("admin")}><span className="navIcon">⚙</span><span>{t("Administrator panel")}</span></button>}
         </nav>
 
@@ -528,14 +525,13 @@ export default function App() {
           <option value="analyze">{t("Tactical Analysis")}</option>
           <option value="library">{t("Video Library")}</option>
           <option value="history">{t("My Analyses")}</option>
-          <option value="methodology">{t("Club Methodology")}</option>
           {staff && <option value="admin">{t("Administrator panel")}</option>}
         </select>
         <button className="textButton mobileLogout" type="button" onClick={logout}>{t("Logout")}</button>
       </div>
 
       <main className="mainWorkspace">
-        {!catalog && view !== "admin" && view !== "methodology" && <section className="catalogNotice" aria-live="polite">
+        {!catalog && view !== "admin" && <section className="catalogNotice" aria-live="polite">
           <h2>{catalogLoading ? t("Loading catalog") : t("Catalog unavailable")}</h2>
           {catalogError && <p role="alert">{catalogError}</p>}
           {!catalogLoading && <button type="button" className="secondaryButton" onClick={refreshCatalog}>{t("Retry catalog")}</button>}
@@ -802,34 +798,6 @@ export default function App() {
               </div>
               {!history.length && <EmptyState title={t("No analyses yet")}>{t("Run your first tactical scenario and it will be remembered here.")}</EmptyState>}
             </section>
-          </>
-        )}
-
-        {view === "methodology" && (
-          <>
-            <header className="workspaceHeader">
-              <div><div className="sectionEyebrow">{t("LINE B · CLUB ENVIRONMENT")}</div><h1>{t("Club Methodology")}</h1><p>{t("A separate workspace for each club's own game model, principles and development pathway.")}</p></div>
-              <div className="roadmapBadge">{t("Product roadmap")}</div>
-            </header>
-
-            <div className="methodologyHero">
-              <div>
-                <span className="availabilityPill">{t("Architecture direction")}</span>
-                <h2>{t("ProAnalyst is the platform. The club owns the methodology.")}</h2>
-                <p>{t("This area is intentionally separate from Tactical Analysis. It will organise a club's principles, age-group progression, training content and video references without imposing a universal ProAnalyst methodology.")}</p>
-              </div>
-              <div className="methodologyMap">
-                {[t("Game Model"), t("Principles"), t("Age Groups"), t("Training Sessions"), t("Video Examples"), t("Player Development")].map((item, index) => (
-                  <div key={item}><span>0{index + 1}</span><strong>{item}</strong></div>
-                ))}
-              </div>
-            </div>
-
-            <div className="futureGrid">
-              <article><span>01</span><h3>{t("Human methodology first")}</h3><p>{t("Staff define the content and structure before generative AI is allowed to extend it.")}</p></article>
-              <article><span>02</span><h3>{t("Club-specific knowledge")}</h3><p>{t("Every organisation keeps its own vocabulary, priorities, progressions and references.")}</p></article>
-              <article><span>03</span><h3>{t("AI on the same structure")}</h3><p>{t("The future engine can retrieve and generate sessions or explanations without losing the club's identity.")}</p></article>
-            </div>
           </>
         )}
 
